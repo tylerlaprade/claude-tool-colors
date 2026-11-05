@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # biome.jsonc extends ../../.config/biome, which is ~/.config/biome for a checkout at ~/Code/<repo>.
+      - run: |
+          mkdir -p "$GITHUB_WORKSPACE/../../.config/biome"
+          curl -fsSL -o "$GITHUB_WORKSPACE/../../.config/biome/biome.jsonc" https://raw.githubusercontent.com/tylerlaprade/dotfiles/master/.config/biome/biome.jsonc
+      - run: npx --yes @biomejs/biome@2.6.4 check --error-on-warnings
+      - run: npm install --global @anthropic-ai/claude-code
+      - run: claude plugin validate .
+      - run: claude plugin test .

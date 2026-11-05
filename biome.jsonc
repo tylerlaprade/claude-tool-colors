@@ -1,0 +1,13 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.4/schema.json",
+  "extends": ["../../.config/biome/biome.jsonc"],
+  "files": {
+    "includes": [
+      "hooks/**",
+      "tests/**",
+      "*.jsonc",
+      "*.json",
+      ".claude-plugin/*.json"
+    ]
+  }
+}

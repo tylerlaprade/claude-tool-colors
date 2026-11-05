@@ -1,0 +1,8 @@
+{
+  "name": "tool-colors",
+  "version": "0.1.0",
+  "description": "Colors Claude Code's command and search rows, so you can see where the tool calls are at a glance",
+  "author": { "name": "Tyler Laprade" },
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/tylerlaprade/claude-tool-colors"
+}

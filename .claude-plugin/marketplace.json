@@ -1,0 +1,13 @@
+{
+  "name": "claude-tool-colors",
+  "description": "Colors Claude Code's command and search rows",
+  "owner": {
+    "name": "Tyler Laprade"
+  },
+  "plugins": [
+    {
+      "name": "tool-colors",
+      "source": "./"
+    }
+  ]
+}
