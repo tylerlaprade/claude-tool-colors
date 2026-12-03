@@ -1,6 +1,6 @@
 import type { On, ToolGroupCall } from "claude-code";
 import type { Engine } from "claude-code/testing";
-import { expect, test as it } from "claude-code/testing";
+import { expect, test } from "claude-code/testing";
 
 const ENGINE_ROW = "engine row";
 const TOOL_USE_ID_PROP = "tool_use_id";
@@ -197,26 +197,26 @@ const speaksInPresentTenseWhileLive = async (
   expect(texts).toContain("Reading");
 };
 
-it(
+test(
   "a command row colors the program and highlights its arguments",
   separatesProgramFromArguments,
 );
-it(
+test(
   "a command that opens with a keyword or assignment is highlighted whole",
   highlightsKeywordsWhole,
 );
-it(
+test(
   "a command with several lines shows its first and an ellipsis",
   shortensMultilineCommands,
 );
-it("a running command says so", reportsRunningCommand);
-it(
+test("a running command says so", reportsRunningCommand);
+test(
   "Claude Code draws expanded, interrupted and non-terminal command rows",
   leavesOtherBashRowsAlone,
 );
-it(
+test(
   "Claude Code draws expanded, mixed and non-terminal groups",
   leavesOtherGroupsAlone,
 );
-it("a group colors each kind of work", colorsEachKindOfWork);
-it("a live group speaks in the present tense", speaksInPresentTenseWhileLive);
+test("a group colors each kind of work", colorsEachKindOfWork);
+test("a live group speaks in the present tense", speaksInPresentTenseWhileLive);
