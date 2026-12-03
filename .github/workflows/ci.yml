@@ -8,12 +8,12 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # biome.jsonc extends ../../.config/biome, which is ~/.config/biome for a checkout at ~/Code/<repo>.
       - run: |
           mkdir -p "$GITHUB_WORKSPACE/../../.config/biome"
           curl -fsSL -o "$GITHUB_WORKSPACE/../../.config/biome/biome.jsonc" https://raw.githubusercontent.com/tylerlaprade/dotfiles/master/.config/biome/biome.jsonc
-      - run: npx --yes @biomejs/biome@2.6.9 check --error-on-warnings
+      - run: npx --yes @biomejs/biome@latest check --error-on-warnings
       - run: npm install --global @anthropic-ai/claude-code
       - run: claude plugin validate .
       - run: claude plugin test .
